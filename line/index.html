@@ -31,15 +31,39 @@
   <meta name="theme-color" content="#efede8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="style.css">
+  <noscript><style>.gate { display: none !important; }</style></noscript>
+  <script>
+    /* はじめての人（?lang= も、前に選んだ言語も無い）にだけ、言語を選ぶ入口を出す。
+       判定の本体は i18n.js。ここは、入口がちらつかないように先に印を付けるだけ。 */
+    (function () {
+      try {
+        var has = /[?&]lang=(ja|en)/i.test(location.search) || /^(ja|en)/.test(localStorage.getItem('kohkey-lang') || '');
+        if (!has) document.documentElement.className += ' gate-open';
+      } catch (e) { document.documentElement.className += ' gate-open'; }
+    })();
+  </script>
 </head>
 <body>
-  <div class="line">
+  <!-- 入口：言語を選ぶ。文はどちらの言語でも読めるように、日英を並べて固定で置く -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate__box">
+      <p class="brand">KohKey Line</p>
+      <p class="gate__title" id="gate-title">Choose a language<br>言語を選んでください</p>
+      <div class="gate__choices">
+        <button class="bar" type="button" data-gate-lang="en" lang="en">English</button>
+        <button class="bar" type="button" data-gate-lang="ja" lang="ja">日本語</button>
+      </div>
+      <p class="gate__note">The voice on this line speaks English. Leave yours in any language.<br><span lang="ja">案内の声は英語です。あなたの声は、どの言語でも。</span></p>
+    </div>
+  </div>
+
+  <div class="line" id="page">
 
     <header class="head">
       <!-- ロゴが届いたら、この中身を <img src="logo.svg" alt="KohKey Line"> に差し替える -->
       <p class="brand" id="brand">KohKey Line</p>
       <nav class="lang" data-i18n-aria-label="lang.aria" aria-label="Language">
-        <button type="button" data-lang-btn="en" aria-pressed="true" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-lang-btn="ja" aria-pressed="false" lang="ja">JA</button>
+        <button type="button" data-lang-btn="en" aria-pressed="true" lang="en" aria-label="English">EN</button><button type="button" data-lang-btn="ja" aria-pressed="false" lang="ja" aria-label="日本語">日本語</button>
       </nav>
     </header>
 

@@ -258,9 +258,9 @@
     });
   }
 
-  function set(next) {
+  function set(next, force) {
     next = norm(next);
-    if (!next || next === lang) return;
+    if (!next || (next === lang && !force)) return;
     lang = next;
     remember(lang);
     try { // アドレスに ?lang= があるときは、そちらも合わせる
@@ -277,6 +277,33 @@
   each('[data-lang-btn]', function (n) {
     n.addEventListener('click', function () { set(n.getAttribute('data-lang-btn')); });
   });
+
+  // ---- 入口：はじめての人（?lang= も、前に選んだ言語も無い）にだけ、言語を選んでもらう ----
+  var gate = document.getElementById('gate');
+  var page = document.getElementById('page');
+  var root = document.documentElement;
+
+  function openGate() {
+    root.classList.add('gate-open');
+    if (page) page.setAttribute('inert', '');
+    var first = gate && gate.querySelector('[data-gate-lang="' + lang + '"]');
+    if (first) first.focus();
+  }
+  function closeGate() {
+    root.classList.remove('gate-open');
+    if (page) page.removeAttribute('inert');
+  }
+  if (gate) {
+    each('[data-gate-lang]', function (n) {
+      n.addEventListener('click', function () {
+        set(n.getAttribute('data-gate-lang'), true); // 同じ言語でも、選んだことを覚える
+        closeGate();
+        var call = document.getElementById('btn-call');
+        if (call) call.focus();
+      });
+    });
+    if (fromParam() || fromStore()) closeGate(); else openGate();
+  }
 
   window.KI18N = {
     t: t,
