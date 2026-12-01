@@ -7,6 +7,8 @@
   'use strict';
 
   var C = window.KOHKEY;
+  var I = window.KI18N;
+  var t = I.t;
   var root = document.documentElement;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -19,7 +21,6 @@
     endnote: $('endnote')
   };
 
-  var IDLE_LINE = 'A phone line for the morning you take a step.';
   var PANEL = {
     idle: 'idle', ringing: 'call', call: 'call', closing: 'call',
     notice: 'notice', recording: 'recording', review: 'review', sending: 'review', ended: 'ended'
@@ -44,15 +45,45 @@
     el.key2.disabled = !keysOn;
     var busy = next === 'sending';
     el.play.disabled = busy; el.send.disabled = busy; el.discard.disabled = busy;
-    el.send.textContent = busy ? 'Sending…' : 'Send';
+    renderSend();
   }
 
-  function setCaption(text) { el.caption.textContent = text || ''; }
-  function setStatus(text) { el.status.textContent = text; }
+  // 画面に出す文字は、キーと値だけを覚えておく。言語を切り替えたら、覚えたものから書き直す
+  // （再生や録音の流れには触れない）。
+  var statusRef = { key: 'status.open' };
+  var captionRef = null;        // { key, vars } か { cap: 音の名前 }
+  var playingBack = false;      // 録音の聴き直し中か
+
+  function renderStatus() { el.status.textContent = statusRef ? t(statusRef.key, statusRef.vars) : ''; }
+  function renderCaption() {
+    var text = '';
+    if (captionRef && captionRef.cap) {
+      var set = C.captions[I.lang()] || C.captions.en || {};
+      text = set[captionRef.cap] || (C.captions.en || {})[captionRef.cap] || '';
+    } else if (captionRef) {
+      text = t(captionRef.key, captionRef.vars);
+    }
+    el.caption.textContent = text;
+  }
+  function renderSend() { el.send.textContent = t(state === 'sending' ? 'btn.sending' : 'btn.send'); }
+  function renderPlay() { el.play.textContent = t(playingBack ? 'btn.stop' : 'btn.play'); }
+
+  function setCaption(key, vars) { captionRef = key ? { key: key, vars: vars } : null; renderCaption(); }
+  function setCaptionAudio(name) { captionRef = { cap: name }; renderCaption(); }
+  function setStatus(key, vars) { statusRef = { key: key, vars: vars }; renderStatus(); }
+  function setPlaying(on) { playingBack = on; renderPlay(); }
   function setProgress(ratio) {
     el.progress.style.transform = 'scaleX(' + Math.max(0, Math.min(1, ratio || 0)) + ')';
   }
-  function showMsg(node, text) { node.textContent = text || ''; node.hidden = !text; }
+  function showMsg(node, key, vars) {
+    node._ref = key ? { key: key, vars: vars } : null;
+    renderMsg(node);
+  }
+  function renderMsg(node) {
+    var text = node._ref ? t(node._ref.key, node._ref.vars) : '';
+    node.textContent = text;
+    node.hidden = !text;
+  }
 
   function clock(totalSeconds) {
     var s = Math.max(0, Math.floor(totalSeconds));
@@ -66,7 +97,7 @@
 
   function callSeconds() { return (Date.now() - callStart) / 1000; }
   function showCallTime() {
-    if (state !== 'recording') setStatus('Connected · ' + clock(callSeconds()));
+    if (state !== 'recording') setStatus('status.connected', { time: clock(callSeconds()) });
   }
   function startCallTimer() {
     callStart = Date.now();
@@ -124,7 +155,7 @@
   function playOne(name, mine) {
     return findAudio(name).then(function (url) {
       if (mine !== seq) return;
-      setCaption(C.captions[name]);
+      setCaptionAudio(name);
       progressOn = name === 'track-web';
       setProgress(0);
       return url ? playUrl(url) : wait(700); // 音が無ければ短い間だけあける
@@ -180,8 +211,8 @@
     if (p && p.catch) p.catch(function () {});
     sent = null;
     setState('ringing');
-    setStatus('Calling…');
-    setCaption('');
+    setStatus('status.calling');
+    setCaption();
     setProgress(0);
     setTimeout(function () {
       if (mine !== seq) return;
@@ -207,16 +238,15 @@
 
   function end() {
     hush();
+    setPlaying(false);
     dropRecording();
     var length = callTimer ? clock(callSeconds()) : '00:00';
     stopCallTimer();
     setState('ended');
-    setStatus('Call ended · ' + length);
-    setCaption('');
+    setStatus('status.ended', { time: length });
+    setCaption();
     setProgress(0);
-    var note = sent === 'preview' ? 'Preview only. Nothing was sent.'
-             : sent === 'real' ? 'Your message was received.' : '';
-    showMsg(el.endnote, note);
+    showMsg(el.endnote, sent === 'preview' ? 'end.preview' : sent === 'real' ? 'end.received' : '');
   }
 
   function backToMenu() { menuThenClose(); }
@@ -258,7 +288,7 @@
     hush();
     showMsg(el.noticeMsg, '');
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
-      showMsg(el.noticeMsg, 'This browser can’t record here. You can still call the number from a phone.');
+      showMsg(el.noticeMsg, 'err.unsupported');
       return;
     }
     el.record.disabled = true;
@@ -274,26 +304,24 @@
       recorder.start();
       recStart = Date.now();
       setState('recording');
-      setCaption('A few words for someone taking a step tomorrow.');
+      setCaption('rec.caption');
       tickRecording();
       recTimer = setInterval(tickRecording, 100);
       startMeter(s);
     }).catch(function (err) {
       el.record.disabled = !el.agree.checked;
       var name = err && err.name;
-      var text = name === 'NotFoundError' || name === 'OverconstrainedError'
-        ? 'No microphone was found on this device.'
-        : name === 'NotReadableError'
-        ? 'Another app is using the microphone. Close it, then try again.'
-        : 'The microphone is blocked here. If you opened this page inside another app, open it in Chrome or Safari instead. Otherwise, allow the microphone in your browser’s site settings, then try again.';
-      showMsg(el.noticeMsg, text);
+      var key = name === 'NotFoundError' || name === 'OverconstrainedError' ? 'err.nomic'
+        : name === 'NotReadableError' ? 'err.busy'
+        : 'err.blocked';
+      showMsg(el.noticeMsg, key);
     });
   }
 
   function tickRecording() {
     var elapsed = (Date.now() - recStart) / 1000;
     var left = Math.max(0, C.maxSeconds - elapsed);
-    setStatus('Recording · ' + clock(Math.ceil(left)).slice(1) + ' left');
+    setStatus('status.recording', { left: clock(Math.ceil(left)).slice(1) });
     setProgress(elapsed / C.maxSeconds);
     if (left <= 0) stopRecording();
   }
@@ -315,7 +343,7 @@
     if (!blob.size || seconds < 0.5) {
       setState('notice');
       el.record.disabled = !el.agree.checked;
-      showMsg(el.noticeMsg, 'Nothing was recorded. Try again.');
+      showMsg(el.noticeMsg, 'err.empty');
       return;
     }
     take = {
@@ -323,9 +351,9 @@
       mimeType: mimeType, recordedAt: new Date().toISOString()
     };
     showMsg(el.reviewMsg, '');
-    el.play.textContent = 'Play it back';
+    setPlaying(false);
     setState('review');
-    setCaption('Your message, ' + take.seconds + ' seconds. Listen back, then send it or let it go.');
+    setCaption('review.caption', { n: take.seconds });
   }
 
   function stopTracks(s) { s.getTracks().forEach(function (t) { t.stop(); }); }
@@ -376,19 +404,19 @@
 
   function togglePlayback() {
     if (state !== 'review' || !take) return;
-    if (el.play.textContent === 'Stop') { hush(); el.play.textContent = 'Play it back'; return; }
+    if (playingBack) { hush(); setPlaying(false); return; }
     var mine = ++seq;
     stopPlayer();
-    el.play.textContent = 'Stop';
+    setPlaying(true);
     playUrl(take.url).then(function () {
-      if (mine === seq) el.play.textContent = 'Play it back';
+      if (mine === seq) setPlaying(false);
     });
   }
 
   function send() {
     if (state !== 'review' || !take) return;
     hush();
-    el.play.textContent = 'Play it back';
+    setPlaying(false);
     showMsg(el.reviewMsg, '');
     setState('sending');
     var info = {
@@ -404,7 +432,7 @@
     }).catch(function () {
       if (state !== 'sending') return;
       setState('review');
-      showMsg(el.reviewMsg, 'It didn’t go through. Your recording is still here. Try again.');
+      showMsg(el.reviewMsg, 'err.send');
     });
   }
 
@@ -423,7 +451,12 @@
     $('dial-link').textContent = C.phoneDisplay;
     $('dial-row').hidden = false;
   }
-  if (C.aboutUrl) { $('about-link').href = C.aboutUrl; $('about-row').hidden = false; }
+  if (C.aboutUrl) {
+    $('about-link').setAttribute('data-base', C.aboutUrl);
+    $('about-link').href = C.aboutUrl;
+    $('about-row').hidden = false;
+    I.refreshLinks();
+  }
   if (!C.sendEndpoint) $('preview-tag').hidden = false;
 
   $('btn-call').addEventListener('click', call);
@@ -445,7 +478,14 @@
     if (e.key === '2') pressKey(2);
   });
 
+  // 言語が切り替わったら、文字だけ書き直す。通話の流れ（再生・録音・タイマー）は止めない。
+  I.onChange(function () {
+    renderStatus(); renderCaption(); renderSend(); renderPlay();
+    renderMsg(el.noticeMsg); renderMsg(el.reviewMsg); renderMsg(el.endnote);
+  });
+
   setState('idle');
-  setCaption(IDLE_LINE);
-  Object.keys(C.captions).forEach(findAudio); // 先に音のありかを調べておく
+  setStatus('status.open');
+  setCaption('idle.line');
+  Object.keys(C.captions.en).forEach(findAudio); // 先に音のありかを調べておく
 })();

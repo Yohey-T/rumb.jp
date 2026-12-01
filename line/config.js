@@ -20,13 +20,25 @@ window.KOHKEY = {
   audioDir: 'audio/',
   audioExts: ['mp3', 'm4a', 'wav'],
 
-  // 声が流れているあいだ画面に出す字幕。録った声の原稿と揃える。
+  // 声が流れているあいだ画面に出す字幕。録った声の原稿（英語）と揃える。
+  // en が声と同じ文。ja は画面だけの訳で、声は英語のまま流れる。
+  // そのほかの画面の文言は i18n.js にある。
   captions: {
-    'welcome': 'Welcome to the program.',
-    'menu': 'To hear the music, press one. To leave a few words for someone taking a step tomorrow, press two. If you press two, you will be recorded. Only the person who made this record will hear it.',
-    'track-web': 'Out of Step (excerpt)',
-    'before-record': 'Leave your message. Any language. Thirty seconds.',
-    'thanks': 'Thank you. It will be heard.',
-    'goodbye': 'This line is not a helpline. If you need someone to talk to, visit findahelpline.com. Just begin.'
+    en: {
+      'welcome': 'Welcome to the program.',
+      'menu': 'To hear the music, press one. To leave a few words for someone taking a step tomorrow, press two. If you press two, you will be recorded. Only the person who made this record will hear it.',
+      'track-web': 'Out of Step (excerpt)',
+      'before-record': 'Leave your message. Any language. Thirty seconds.',
+      'thanks': 'Thank you. It will be heard.',
+      'goodbye': 'This line is not a helpline. If you need someone to talk to, visit findahelpline.com. Just begin.'
+    },
+    ja: {
+      'welcome': 'プログラムへようこそ。',
+      'menu': '音楽を聴くには、1を押してください。明日、一歩を踏み出す誰かへひとこと残すには、2を押してください。2を押すと、録音されます。聴くのは、この作品をつくった本人だけです。',
+      'track-web': 'Out of Step（抜粋）',
+      'before-record': 'メッセージを残してください。言語は問いません。30秒です。',
+      'thanks': 'ありがとうございます。メッセージは聴かれます。',
+      'goodbye': 'この回線は相談窓口ではありません。話を聞いてくれる人が必要なときは、findahelpline.com をご覧ください。ただ、はじめてください。'
+    }
   }
 };

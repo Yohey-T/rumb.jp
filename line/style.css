@@ -7,8 +7,9 @@
   --rule: #d3d0c8;    /* 細い罫線 */
   --live: #c4432b;    /* 録音中の印 */
 
-  --font-text: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  /* 英数字は今までの書体、日本語は後ろの書体で表示される */
+  --font-text: "Helvetica Neue", Helvetica, Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -56,7 +57,34 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
   gap: 2rem;
 }
 
-.head { text-align: center; }
+.head { position: relative; text-align: center; }
+
+/* EN / JA。目立たせず、右上に小さく */
+.lang {
+  position: absolute;
+  top: 50%;
+  right: -0.5rem;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.lang button {
+  min-width: 2rem;
+  min-height: 2.75rem;
+  padding: 0 0.375rem;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.lang button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+.lang span { opacity: 0.5; }
 
 .brand {
   margin: 0;
@@ -171,6 +199,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
   font-size: 0.8125rem;
   color: var(--muted);
 }
+#dial-link { white-space: nowrap; }
 
 /* 丸いボタン（かける・切る） */
 .round {
@@ -309,6 +338,21 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .ledger ol { list-style: none; margin: 0.5rem 0 0; padding: 0; font-family: var(--font-mono); font-size: 0.75rem; }
 .ledger li { margin: 0 0 0.25rem; }
 .tag { font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.6875rem; }
+
+/* ---------- 日本語のとき ---------- */
+/* 大文字化は日本語に効かない。字間は少し詰め、行は少し広げ、文節で折り返す。 */
+html:lang(ja) body { line-height: 1.7; word-break: auto-phrase; line-break: strict; }
+html:lang(ja) .status,
+html:lang(ja) .round,
+html:lang(ja) .bar,
+html:lang(ja) .key__label,
+html:lang(ja) .sheet__title,
+html:lang(ja) .ledger summary,
+html:lang(ja) .tag,
+html:lang(ja) .about h2 { letter-spacing: 0.06em; }
+html:lang(ja) .round { line-height: 1.35; padding: 0 0.25rem; }
+html:lang(ja) .caption { line-height: 1.7; }
+html:lang(ja) .foot { line-height: 1.8; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

@@ -38,12 +38,15 @@
     <header class="head">
       <!-- ロゴが届いたら、この中身を <img src="logo.svg" alt="KohKey Line"> に差し替える -->
       <p class="brand" id="brand">KohKey Line</p>
+      <nav class="lang" data-i18n-aria-label="lang.aria" aria-label="Language">
+        <button type="button" data-lang-btn="en" aria-pressed="true" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-lang-btn="ja" aria-pressed="false" lang="ja">JA</button>
+      </nav>
     </header>
 
     <main class="body">
-      <p class="number" id="number" aria-label="Phone number"></p>
+      <p class="number" id="number" data-i18n-aria-label="number.aria" aria-label="Phone number"></p>
 
-      <p class="assure">No call needed. No name, no sign-up. One song, and a voice if you want to leave one.</p>
+      <p class="assure" data-i18n="assure">No call needed. No name, no sign-up. One song, and a voice if you want to leave one.</p>
 
       <p class="status" role="status">
         <span class="dot" id="dot" aria-hidden="true"></span>
@@ -56,80 +59,81 @@
 
       <!-- 待ち受け -->
       <section class="panel" data-panel="idle">
-        <button class="round round--fill" id="btn-call" type="button">Call</button>
-        <p class="hint">The call runs in your browser. Free. Sound on.</p>
-        <p class="hint" id="dial-row" hidden>Or dial it from any phone: <a id="dial-link" href="#"></a></p>
+        <button class="round round--fill" id="btn-call" type="button" data-i18n="btn.call">Call</button>
+        <p class="hint" data-i18n="hint.call">The call runs in your browser. Free. Sound on.</p>
+        <p class="hint" id="dial-row" hidden><span data-i18n="dial.or">Or dial it from any phone:</span> <a id="dial-link" href="#"></a></p>
       </section>
 
       <!-- 通話中 -->
       <section class="panel" data-panel="call" hidden>
         <div class="keys">
-          <button class="key" id="key-1" type="button" aria-label="1, hear the music">
-            <span class="key__digit">1</span><span class="key__label">Music</span>
+          <button class="key" id="key-1" type="button" aria-label="1, hear the music" data-i18n-aria-label="key1.aria">
+            <span class="key__digit">1</span><span class="key__label" data-i18n="key.music">Music</span>
           </button>
-          <button class="key" id="key-2" type="button" aria-label="2, leave a few words">
-            <span class="key__digit">2</span><span class="key__label">Leave a word</span>
+          <button class="key" id="key-2" type="button" aria-label="2, leave a few words" data-i18n-aria-label="key2.aria">
+            <span class="key__digit">2</span><span class="key__label" data-i18n="key.word">Leave a word</span>
           </button>
         </div>
-        <button class="round round--line" id="btn-end" type="button">End</button>
+        <button class="round round--line" id="btn-end" type="button" data-i18n="btn.end">End</button>
       </section>
 
       <!-- 録音前の注意書き -->
       <section class="panel panel--sheet" data-panel="notice" hidden>
-        <h2 class="sheet__title">Before you leave a word</h2>
+        <h2 class="sheet__title" data-i18n="notice.title">Before you leave a word</h2>
         <ul class="rules">
-          <li>Please don&rsquo;t say your name.</li>
-          <li>You have up to 30 seconds.</li>
-          <li>Any language is welcome.</li>
-          <li>You must be 18 or older.</li>
-          <li>Only the person who made this record will hear it.</li>
-          <li>This is not a helpline. If you need someone to talk to, visit <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</li>
+          <li data-i18n="notice.r1">Please don&rsquo;t say your name.</li>
+          <li data-i18n="notice.r2">You have up to 30 seconds.</li>
+          <li data-i18n="notice.r3">Any language is welcome.</li>
+          <li data-i18n="notice.r4">You must be 18 or older.</li>
+          <li data-i18n="notice.r5">Only the person who made this record will hear it.</li>
+          <li data-i18n-html="notice.r6">This is not a helpline. If you need someone to talk to, visit <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</li>
         </ul>
         <label class="agree">
           <input type="checkbox" id="agree">
-          <span>I&rsquo;m 18 or older, and I agree to be recorded.</span>
+          <span data-i18n="notice.agree">I&rsquo;m 18 or older, and I agree to be recorded.</span>
         </label>
         <p class="alert" id="notice-msg" role="alert" hidden></p>
-        <button class="bar bar--fill" id="btn-record" type="button" disabled>Start recording</button>
-        <button class="bar bar--text" id="btn-back" type="button">Back</button>
-        <p class="hint">Your browser will ask to use the microphone.</p>
+        <button class="bar bar--fill" id="btn-record" type="button" disabled data-i18n="btn.record">Start recording</button>
+        <button class="bar bar--text" id="btn-back" type="button" data-i18n="btn.back">Back</button>
+        <p class="hint" data-i18n="hint.mic">Your browser will ask to use the microphone.</p>
       </section>
 
       <!-- 録音中 -->
       <section class="panel" data-panel="recording" hidden>
-        <button class="round round--line" id="btn-stop" type="button">Stop</button>
-        <p class="hint">Speak when you&rsquo;re ready. It stops by itself at 30 seconds.</p>
+        <button class="round round--line" id="btn-stop" type="button" data-i18n="btn.stop">Stop</button>
+        <p class="hint" data-i18n="hint.speak">Speak when you&rsquo;re ready. It stops by itself at 30 seconds.</p>
       </section>
 
-      <!-- 聴き直し -->
+      <!-- 聴き直し（再生ボタンと送るボタンの文字は app.js が入れる） -->
       <section class="panel panel--sheet" data-panel="review" hidden>
         <p class="alert" id="review-msg" role="alert" hidden></p>
         <button class="bar bar--line" id="btn-play" type="button">Play it back</button>
         <button class="bar bar--fill" id="btn-send" type="button">Send</button>
-        <button class="bar bar--text" id="btn-discard" type="button">Discard</button>
+        <button class="bar bar--text" id="btn-discard" type="button" data-i18n="btn.discard">Discard</button>
       </section>
 
       <!-- 終話 -->
       <section class="panel" data-panel="ended" hidden>
         <p class="endnote" id="endnote" hidden></p>
-        <button class="round round--line" id="btn-again" type="button">Call again</button>
+        <button class="round round--line" id="btn-again" type="button" data-i18n="btn.again">Call again</button>
       </section>
     </main>
 
     <footer class="foot">
-      <p>This line is not a helpline. If you need someone to talk to, visit <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+      <p data-i18n-html="foot.help">This line is not a helpline. If you need someone to talk to, visit <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
       <div class="ledger" id="ledger" hidden>
         <p id="ledger-sum"></p>
-        <details><summary>Record of messages</summary><ol id="ledger-list"></ol></details>
+        <details><summary data-i18n="ledger.title">Record of messages</summary><ol id="ledger-list"></ol></details>
       </div>
-      <p id="about-row" hidden><a id="about-link" href="#">About this line and removal requests</a></p>
-      <p class="tag" id="preview-tag" hidden>Preview: messages are not sent yet.</p>
+      <p id="about-row" hidden><a id="about-link" href="#" data-keep-lang data-i18n="about.link">About this line and removal requests</a></p>
+      <p class="tag" id="preview-tag" data-i18n="tag.preview" hidden>Preview: messages are not sent yet.</p>
     </footer>
 
   </div>
 
   <audio id="player" preload="auto" playsinline></audio>
 
+  <script src="i18n.js"></script>
   <script src="config.js"></script>
   <script src="ledger.js"></script>
   <script src="send.js"></script>
