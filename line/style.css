@@ -123,7 +123,22 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
   max-width: 24rem;
   font-size: 0.9375rem;
   line-height: 1.45;
+  text-wrap: balance;
 }
+
+.intent {
+  margin: 0.625rem 0 0;
+  max-width: 24rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: balance;
+}
+.intent:empty,
+[data-state="notice"] .intent,
+[data-state="recording"] .intent,
+[data-state="review"] .intent,
+[data-state="sending"] .intent { display: none; } /* 注意書きと録音のあいだは、字幕・題が同じことを言っている */
 
 .status {
   margin: 0.875rem 0 0;

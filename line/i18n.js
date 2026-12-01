@@ -16,6 +16,7 @@
       'number.aria': 'Phone number',
       'idle.line': 'A phone line for the morning you take a step.',
       'assure': 'No call needed. No name, no sign-up. One song, and a voice if you want to leave one.',
+      'intent': '', // 英語の画面には出さない（日本語だけの補足）
 
       'status.open': 'Line open',
       'status.calling': 'Calling…',
@@ -110,6 +111,7 @@
       'number.aria': '電話番号',
       'idle.line': '一歩を踏み出す朝のための、電話回線です。',
       'assure': '電話をかける必要はありません。お名前も、登録も要りません。曲がひとつ。残したければ、声も残せます。',
+      'intent': 'ここは、人の声だけを運ぶ電話です。明日に向かう人へ、手紙のかわりに、声をひとこと。',
 
       'status.open': '回線は開いています',
       'status.calling': '呼び出し中…',
@@ -124,11 +126,11 @@
       'dial.or': 'または、どの電話からでもかけられます：',
 
       'key.music': '音楽',
-      'key.word': 'ひとこと残す',
+      'key.word': '声を残す',
       'key1.aria': '1、音楽を聴く',
-      'key2.aria': '2、ひとこと残す',
+      'key2.aria': '2、声を残す',
 
-      'notice.title': 'ひとこと残す前に',
+      'notice.title': '明日に向かう人へ、声を残す前に',
       'notice.r1': 'お名前は言わないでください。',
       'notice.r2': '録音できるのは30秒までです。',
       'notice.r3': 'どの言語でも歓迎します。',
@@ -142,7 +144,7 @@
 
       'hint.speak': '準備ができたら話してください。30秒で自動的に止まります。',
       'btn.stop': '止める',
-      'rec.caption': '明日、一歩を踏み出す誰かへの、ひとこと。',
+      'rec.caption': '明日に向かう人への、ひとこと。',
 
       'btn.play': '聴き直す',
       'btn.send': '送る',
@@ -174,7 +176,7 @@
 
       // ---- about.html ----
       'ab.h1': 'この回線について',
-      'ab.lede': 'KohKey Line は、一歩を踏み出す朝のための電話番号です。かけると、塚﨑陽平（Yohei Tsukasaki）のEP『<i>KohKey</i>』（2027年1月発売）の1曲目「Out of Step」の抜粋を聴くことができ、明日一歩を踏み出す誰かへのひとことを残せます。',
+      'ab.lede': 'KohKey Line は、一歩を踏み出す朝のための電話番号です。かけると、塚﨑陽平（Yohei Tsukasaki）のEP『<i>KohKey</i>』（2027年1月発売）の1曲目「Out of Step」の抜粋を聴くことができ、明日に向かう人へのひとことを残せます。',
       'ab.s1.h': 'ここは相談窓口ではありません',
       'ab.s1.p1': 'この回線に応答する人はおらず、メッセージもリアルタイムでは確認されません。話を聞いてくれる人が必要なときは、' + HELP + ' で、お住まいの国の、無料で秘密の守られる支援を探してください。身に危険が迫っているときは、お住まいの地域の緊急通報番号に電話してください。',
       'ab.s2.h': '録音について',
