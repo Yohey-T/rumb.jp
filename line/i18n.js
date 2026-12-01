@@ -298,11 +298,17 @@
       n.addEventListener('click', function () {
         set(n.getAttribute('data-gate-lang'), true); // 同じ言語でも、選んだことを覚える
         closeGate();
+        try { // 選んだあとは、アドレスから gate=1 を外す（再読み込みで入口に戻らないように）
+          var u = new URL(location.href);
+          if (u.searchParams.has('gate')) { u.searchParams.delete('gate'); history.replaceState(null, '', u.toString()); }
+        } catch (e) {}
         var call = document.getElementById('btn-call');
         if (call) call.focus();
       });
     });
-    if (fromParam() || fromStore()) closeGate(); else openGate();
+    // ?gate=1 は確認用：言語の記憶や ?lang= があっても入口を出す
+    var forced = /[?&]gate=1(&|$)/.test(location.search);
+    if (!forced && (fromParam() || fromStore())) closeGate(); else openGate();
   }
 
   window.KI18N = {

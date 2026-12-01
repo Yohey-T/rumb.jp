@@ -38,7 +38,7 @@
     (function () {
       try {
         var has = /[?&]lang=(ja|en)/i.test(location.search) || /^(ja|en)/.test(localStorage.getItem('kohkey-lang') || '');
-        if (!has) document.documentElement.className += ' gate-open';
+        if (!has || /[?&]gate=1/.test(location.search)) document.documentElement.className += ' gate-open'; /* ?gate=1 は確認用：記憶があっても入口を出す */
       } catch (e) { document.documentElement.className += ' gate-open'; }
     })();
   </script>
