@@ -148,7 +148,7 @@
       'btn.send': '送る',
       'btn.sending': '送信中…',
       'btn.discard': '破棄する',
-      'review.caption': 'あなたのメッセージは{n}秒です。聴き直してから、送るか、手放してください。',
+      'review.caption': 'あなたのメッセージは{n}秒です。聴き直してから、送るか、手放すか選んでください。',
 
       'end.preview': 'プレビューです。何も送られていません。',
       'end.received': 'メッセージを受け取りました。',
@@ -164,11 +164,11 @@
       'ledger.title': 'メッセージの記録',
       'ledger.msg1': '{n}件のメッセージが残されました',
       'ledger.msgs': '{n}件のメッセージが残されました',
-      'ledger.lang1': '記載された言語：{n}種類',
-      'ledger.langs': '記載された言語：{n}種類',
+      'ledger.lang1': '言語：{n}種類',
+      'ledger.langs': '言語：{n}種類',
       'ledger.stop': '。',
       'ledger.item': 'No. {no} · {date} · {sec}秒 · {lang}',
-      'ledger.unplaced': '言語は聞き取れませんでした',
+      'ledger.unplaced': '聞き分けられなかった言語',
       'about.link': 'この回線について・削除のお申し出',
       'tag.preview': 'プレビュー：メッセージはまだ送られません。',
 
