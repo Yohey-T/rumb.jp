@@ -135,6 +135,29 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
   color: var(--muted);
   text-wrap: balance;
 }
+.work {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  white-space: pre-line;
+  color: var(--muted);
+}
+[data-state="notice"] .work { display: none; }
+
+.fate {
+  display: none;
+  margin: 0.625rem 0 0;
+  max-width: 24rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: balance;
+}
+[data-state="idle"] .fate,
+[data-state="ended"] .fate { display: block; }
+
 .intent:empty,
 [data-state="notice"] .intent,
 [data-state="recording"] .intent,

@@ -13,10 +13,12 @@
   var STR = {
     en: {
       'lang.aria': 'Language',
+      'work': 'An artwork by Yohei Tsukasaki\nDec 2, 2026 – Dec 31, 2027',
       'number.aria': 'Phone number',
       'idle.line': 'A phone line for the morning you take a step.',
       'assure': 'No call needed. No name, no sign-up. One song, and a voice if you want to leave one.',
-      'intent': '', // 英語の画面には出さない（日本語だけの補足）
+      'fate': 'One person listens to every voice left here. On December 31, 2027, all of them will be erased, and this work will end.',
+      'intent': 'A phone line that carries only human voices.',
 
       'status.open': 'Line open',
       'status.calling': 'Calling…',
@@ -41,6 +43,7 @@
       'notice.r3': 'Any language is welcome.',
       'notice.r4': 'You must be 18 or older.',
       'notice.r5': 'Only the person who made this record will hear it.',
+      'notice.r7': 'Every voice will be erased on December 31, 2027.',
       'notice.r6': 'This is not a helpline. If you need someone to talk to, visit ' + HELP + '.',
       'notice.agree': 'I’m 18 or older, and I agree to be recorded.',
       'btn.record': 'Start recording',
@@ -49,7 +52,7 @@
 
       'hint.speak': 'Speak when you’re ready. It stops by itself at 30 seconds.',
       'btn.stop': 'Stop',
-      'rec.caption': 'A few words for someone taking a step tomorrow.',
+      'rec.caption': 'A few words, with someone taking a step tomorrow in mind.',
 
       'btn.play': 'Play it back',
       'btn.send': 'Send',
@@ -81,7 +84,10 @@
 
       // ---- about.html ----
       'ab.h1': 'About this line',
-      'ab.lede': 'KohKey Line is a phone number for the morning you take a step. Call it to hear an excerpt of “Out of Step,” the first track from the EP <i>KohKey</i> by Yohei Tsukasaki (out January 2027), and to leave a few words for someone taking a step tomorrow.',
+      'ab.lede': 'KohKey Line is an artwork in the form of a phone line, for the morning you take a step. Call it to hear an excerpt of “Out of Step,” the first track from the EP <i>KohKey</i> by Yohei Tsukasaki (out January 2027), and to leave a few words with someone taking a step tomorrow in mind.',
+      'ab.s0.h': 'An artwork with an ending',
+      'ab.s0.p1': 'KohKey Line is not a service or an app. It is an artwork that happens on a real phone line, between real people. A voice left here travels to one human, and nowhere else.',
+      'ab.s0.p2': 'The line opened on December 2, 2026. On December 31, 2027, every voice it has received, from the phone and from this site, will be erased, and the work will end. What remains is a count: how many voices, in how many languages.',
       'ab.s1.h': 'This is not a helpline',
       'ab.s1.p1': 'No one answers this line, and messages are not checked in real time. If you need someone to talk to, visit ' + HELP + ' to find free, confidential support in your country. If you are in immediate danger, call your local emergency number.',
       'ab.s2.h': 'Recording',
@@ -92,6 +98,7 @@
       'ab.s3.p1': 'Only Yohei Tsukasaki, the person who made this record, listens to the messages. They are not published, shared, or used in the music. If that ever changes, this page and the line will say so before anyone records.',
       'ab.s3.p2': 'Messages are kept in private storage that only he can access. Your phone number is never published or shared.',
       'ab.s3.p3': 'We may show how many messages have been left, and in which languages. Never the voices. Never the words.',
+      'ab.s3.p4': 'Voices are never given to AI. They are not used to train AI, not run through transcription or voice-cloning tools, and not handed to anyone else.',
       'ab.s4.h': 'Stay anonymous',
       'ab.s4.l1': 'Please don’t say your name.',
       'ab.s4.l2': 'Please don’t include a phone number, address, or anything else that could identify you or someone else.',
@@ -108,10 +115,12 @@
 
     ja: {
       'lang.aria': '言語',
+      'work': '塚﨑陽平の作品　2026.12.2 – 2027.12.31',
       'number.aria': '電話番号',
       'idle.line': '一歩を踏み出す朝のための、電話回線です。',
       'assure': '電話をかける必要はありません。お名前も、登録も要りません。曲がひとつ。残したければ、声も残せます。',
-      'intent': 'ここは、人の声だけを運ぶ電話です。明日に向かう人へ、手紙のかわりに、声をひとこと。',
+      'fate': '残された声は、ひとりの人間がすべて聴きます。2027年12月31日、すべての声を消して、この作品は終わります。',
+      'intent': 'ここは、人の声だけを運ぶ電話です。明日に向かう誰かを思って、声をひとこと。',
 
       'status.open': '回線は開いています',
       'status.calling': '呼び出し中…',
@@ -130,12 +139,13 @@
       'key1.aria': '1、音楽を聴く',
       'key2.aria': '2、声を残す',
 
-      'notice.title': '明日に向かう人へ、声を残す前に',
+      'notice.title': '声を残す前に',
       'notice.r1': 'お名前は言わないでください。',
       'notice.r2': '録音できるのは30秒までです。',
       'notice.r3': 'どの言語でも歓迎します。',
       'notice.r4': '18歳以上の方に限ります。',
       'notice.r5': '聴くのは、この作品をつくった本人だけです。',
+      'notice.r7': 'すべての声は、2027年12月31日に消します。',
       'notice.r6': 'ここは相談窓口ではありません。話を聞いてくれる人が必要なときは、' + HELP + ' をご覧ください。',
       'notice.agree': '私は18歳以上で、録音されることに同意します。',
       'btn.record': '録音をはじめる',
@@ -144,7 +154,7 @@
 
       'hint.speak': '準備ができたら話してください。30秒で自動的に止まります。',
       'btn.stop': '止める',
-      'rec.caption': '明日に向かう人への、ひとこと。',
+      'rec.caption': '明日に向かう誰かを思って、ひとこと。',
 
       'btn.play': '聴き直す',
       'btn.send': '送る',
@@ -176,7 +186,10 @@
 
       // ---- about.html ----
       'ab.h1': 'この回線について',
-      'ab.lede': 'KohKey Line は、一歩を踏み出す朝のための電話番号です。かけると、塚﨑陽平（Yohei Tsukasaki）のEP『<i>KohKey</i>』（2027年1月発売）の1曲目「Out of Step」の抜粋を聴くことができ、明日に向かう人へのひとことを残せます。',
+      'ab.lede': 'KohKey Line は、一歩を踏み出す朝のための、電話というかたちの作品です。かけると、塚﨑陽平（Yohei Tsukasaki）のEP『<i>KohKey</i>』（2027年1月発売）の1曲目「Out of Step」の抜粋を聴くことができ、明日に向かう誰かを思って、ひとことを残せます。',
+      'ab.s0.h': '終わりのある作品です',
+      'ab.s0.p1': 'KohKey Line は、サービスでもアプリでもありません。本物の電話回線の上で、人と人のあいだに起きる作品です。ここに残された声は、ひとりの人間に届き、それ以外のどこにも行きません。',
+      'ab.s0.p2': 'この回線は2026年12月2日に開きました。2027年12月31日、電話とこのサイトに届いたすべての声を消して、この作品は終わります。残るのは、声の数と、言語の数だけです。',
       'ab.s1.h': 'ここは相談窓口ではありません',
       'ab.s1.p1': 'この回線に応答する人はおらず、メッセージもリアルタイムでは確認されません。話を聞いてくれる人が必要なときは、' + HELP + ' で、お住まいの国の、無料で秘密の守られる支援を探してください。身に危険が迫っているときは、お住まいの地域の緊急通報番号に電話してください。',
       'ab.s2.h': '録音について',
@@ -187,6 +200,7 @@
       'ab.s3.p1': 'メッセージを聴くのは、この作品をつくった本人、塚﨑陽平だけです。公開も、共有も、音楽への使用もしません。もしこれが変わるときは、誰かが録音する前に、このページと回線でお知らせします。',
       'ab.s3.p2': 'メッセージは、本人だけがアクセスできる非公開の保管場所に保存されます。あなたの電話番号が公開されたり、共有されたりすることはありません。',
       'ab.s3.p3': '残されたメッセージの数と、その言語を表示することがあります。声は載せません。言葉も載せません。',
+      'ab.s3.p4': '声を AI に渡すことはありません。AI の学習にも、文字起こしや声の複製の道具にも使わず、誰にも渡しません。',
       'ab.s4.h': '匿名のままで',
       'ab.s4.l1': 'お名前は言わないでください。',
       'ab.s4.l2': '電話番号、住所など、あなたや他の人を特定できるものは含めないでください。',
